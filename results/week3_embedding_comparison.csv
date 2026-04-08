@@ -1,0 +1,4 @@
+model,model_name,config_id,recall_at_5,mrr,embed_time_sec,memory_mb,query_latency_ms,num_chunks
+MiniLM-L6,all-MiniLM-L6-v2,week3_chunk512_ov64_MiniLM-L6,0.73,0.6122222222222222,0.0,68.9,13.8,20277
+distilroberta,all-distilroberta-v1,week3_chunk512_ov64_distilroberta,0.7266666666666667,0.6141111111111112,1496.4,182.3,65.1,20277
+mpnet-base,all-mpnet-base-v2,week3_chunk512_ov64_mpnet-base,0.7166666666666667,0.6072777777777777,2729.4,994.3,49.8,20277

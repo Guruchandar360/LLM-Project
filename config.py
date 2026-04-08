@@ -19,7 +19,7 @@ SQLITE_DB_PATH = os.path.join(RESULTS_DIR, "results.db") # SQLite DB for all log
 
 # --- Baseline Chunking Config (Week 1) ---
 BASELINE_CHUNK_SIZE = 512
-BASELINE_OVERLAP = 64
+BASELINE_OVERLAP = 128 #from 64 to 128 after Week 1
 
 # --- Ablation Search Space (Week 2 & 3) ---
 CHUNK_SIZES = [256, 512, 1024]
