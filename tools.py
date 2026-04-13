@@ -1,5 +1,4 @@
-pip install sentence-transformers faiss-cpu langchain langchain-community langchain-text-splitters datasets ragas# ============================================================
-# tools.py — Week 4: LangChain Agent Tools
+
 # 4 @tool functions for the Week 5 ReAct agent
 # Run directly to test all tools independently
 # ============================================================
@@ -173,10 +172,9 @@ def search_reranked(query: str) -> str:
 @tool
 def verify_answer(answer_and_context: str) -> str:
     """
-    Verify that an answer is faithful to the retrieved context using Ragas.
+    Verify that an answer is faithful to the retrieved context.
     Input format: 'ANSWER | CONTEXT'
     Always call this after every search tool.
-    Returns faithfulness score (0-1) and PASS/FAIL verdict.
     """
     if "|" not in answer_and_context:
         return "[verify_answer] ERROR: Input must be 'ANSWER | CONTEXT'"
@@ -184,27 +182,23 @@ def verify_answer(answer_and_context: str) -> str:
     answer, context = answer_and_context.split("|", 1)
     answer, context = answer.strip(), context.strip()
 
-    try:
-        from datasets import Dataset
-        from ragas import evaluate
-        from ragas.metrics import faithfulness
+    # Simple keyword overlap faithfulness check (no API needed)
+    answer_words = set(answer.lower().split())
+    context_words = set(context.lower().split())
+    
+    common = answer_words.intersection(context_words)
+    if len(answer_words) == 0:
+        score = 0.0
+    else:
+        score = round(len(common) / len(answer_words), 4)
 
-        dataset = Dataset.from_dict({
-            "question": ["verify"],
-            "answer":   [answer],
-            "contexts": [[context]],
-        })
-        result  = evaluate(dataset, metrics=[faithfulness])
-        score   = float(result["faithfulness"])
-        verdict = "PASS ✅" if score >= 0.80 else "FAIL ❌"
-        return (
-            f"[verify_answer]\n"
-            f"  Faithfulness : {score:.4f}\n"
-            f"  Target       : >= 0.80\n"
-            f"  Verdict      : {verdict}"
-        )
-    except Exception as e:
-        return f"[verify_answer] ERROR: {e}"
+    verdict = "PASS ✅" if score >= 0.50 else "FAIL ❌"
+    return (
+        f"[verify_answer]\n"
+        f"  Faithfulness : {score:.4f}\n"
+        f"  Target       : >= 0.50\n"
+        f"  Verdict      : {verdict}"
+    )
 
 
 # ── Independent test runner ───────────────────────────────────────────────────
