@@ -1,0 +1,64 @@
+Week 4 Output
+
+[Tool 1 Results]
+[search_small | latency=60ms]
+
+[1] doc_id=24995939
+SA2, which is external to the cohesin ring. This suggests that in recruiting cohesin to CTCF, SA2 could bind first and the ring could assemble subsequently.
+
+[2] doc_id=7451018
+would come to be called Rous sarcoma virus or RSV for short. The first identified human tumor virus was the Epstein-Barr virus (EBV), named after Tony Epstein and Yvonne Barr who visualized the virus particles in Burkitt's lymphoma cells by electron
+
+[3] doc_id=4231060
+sarcoma virus. Neither src nor its product bear any obvious structural relationship to several other viral oncogenes and their encoded proteins. Src is flanked by a repeated nucleotide sequence that may facilitate frequent deletion of the gene from the
+
+[4] doc_id=7485455
+virus, an important step in evaluating the possible pandemic threat posed by this virus. Please see later in the article for the Editors' Summary.
+
+[5] doc_id=1970884
+vaccine approach should be applicable to other flaviviruses and nonflaviviruses that encode their own viral 2'-O methyltransferases.
+
+
+[Tool 2 Results]
+[search_large | latency=128ms]
+
+[1] doc_id=44366096
+Double-stranded RNA (dsRNA) produced during viral replication is believed to be the critical trigger for activation of antiviral immunity mediated by the RNA helicase enzymes retinoic acid-inducible gene I (RIG-I) and melanoma differentiation-associated gene 5 (MDA5). We showed that influenza A viru
+
+[2] doc_id=24221369
+The cytosolic helicase retinoic acid-inducible gene-I (RIG-I) initiates immune responses to most RNA viruses by detecting viral 5'-triphosphorylated RNA (pppRNA). Although endogenous mRNA is also 5'-triphosphorylated, backbone modifications and the 5'-ppp-linked methylguanosine ((m7)G) cap prevent i
+
+[3] doc_id=4402497
+and immune triggering in human and murine cells. 5′ terminal triphosphate on the PAMP RNA was necessary but not sufficient for RIG-I binding, which was primarily dependent on homopolymeric ribonucleotide composition, linear structure and length. The HCV PAMP RNA stimulated RIG-I-dependent signalling
+
+[4] doc_id=10627801
+The DExD/H box RNA helicase retinoic acid-inducible gene I (RIG-I) and the melanoma differentiation-associated gene 5 (MDA5) are key intracellular receptors that recognize virus infection to produce type I IFN. A third helicase gene, Lgp2, is homologous to Rig-I and Mda5 but lacks a caspase activati
+
+[5] doc_id=1970884
+Viruses that replicate in the cytoplasm cannot access the host nuclear capping machinery. These viruses have evolved viral methyltransferase(s) to methylate N-7 and 2'-O cap of their RNA; alternatively, they "snatch" host mRNA cap to form the 5' end of viral RNA. The function of 2'-O methylation of 
+
+
+[Tool 3 Results]
+[search_reranked | latency=297ms]
+
+[1] doc_id=44827480
+or ticagrelor selection was mostly appropriate. Certain factors may predict initial and at discharge guideline implementation. Clinical Trial Registration-clinicaltrials.gov Identifier: NCT01774955 http://clinicaltrials.gov/.
+
+[2] doc_id=3471191
+in 14%. TRIAL REGISTRATION clinicaltrials.gov Identifier: NCT01295827.
+
+[3] doc_id=22442133
+in childhood. TRIAL REGISTRATION Australian New Zealand Clinical Trials Registry ACTRN12610000735055 (DOMInO trial: ACTRN12605000569606).
+
+[4] doc_id=10207180
+pathway. TRIAL REGISTRATION ClinicalTrials.gov NCT00838084. Registered: First received: January 23, 2009, Last updated: July 14, 2009, Last verified: July 2009.
+
+[5] doc_id=2328272
+We received registration forms on only 976 patients (41%) of whom 744 (76%) expressed interest in participating and 708 completed interviews (95% of those expressing interest; 29% of total potential sample). There were multiple barriers to recruitment (difficulty locating patients, lack of instituti
+
+
+[Tool 4 Results]
+[verify_answer]
+  Faithfulness : 0.6429
+  Target       : >= 0.50
+  Verdict      : PASS ✅
