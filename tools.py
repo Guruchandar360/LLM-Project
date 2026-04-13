@@ -209,21 +209,41 @@ if __name__ == "__main__":
     print("=" * 60)
 
     print("\n[Tool 1] search_small — simple factual query")
-    print(search_small.invoke("What is SARS-CoV-2?")[:500])
+    result_small = search_small.invoke("What is SARS-CoV-2?")
+    print(result_small[:500])
 
     print("\n[Tool 2] search_large — complex query")
-    print(search_large.invoke("Explain how mRNA vaccines activate the immune system")[:500])
+    result_large = search_large.invoke("Explain how mRNA vaccines activate the immune system")
+    print(result_large[:500])
 
     print("\n[Tool 3] search_reranked — policy/rule query")
-    print(search_reranked.invoke("What are the eligibility rules for clinical trial enrollment?")[:500])
+    result_reranked = search_reranked.invoke("What are the eligibility rules for clinical trial enrollment?")
+    print(result_reranked[:500])
 
     print("\n[Tool 4] verify_answer — faithfulness check")
-    result = verify_answer.invoke(
+    verification_result = verify_answer.invoke(
         "mRNA vaccines teach cells to produce a spike protein that triggers an immune response | "
         "mRNA vaccines deliver genetic instructions so that cells produce a spike protein, "
         "which the immune system learns to recognise and fight against future infection."
     )
-    print(result)
+    print(verification_result)
+        # Save all outputs to file
+    output_text = "Week 4 Output\n"
+
+    output_text += "\n[Tool 1 Results]\n"
+    output_text += str(result_small) + "\n"
+
+    output_text += "\n[Tool 2 Results]\n"
+    output_text += str(result_large) + "\n"
+
+    output_text += "\n[Tool 3 Results]\n"
+    output_text += str(result_reranked) + "\n"
+
+    output_text += "\n[Tool 4 Results]\n"
+    output_text += str(verification_result) + "\n"
+
+    with open("output.txt", "w", encoding="utf-8") as f:
+        f.write(output_text)
 
     print("\n" + "=" * 60)
     print("All 4 tools tested. Ready for Week 5 — agent/agent.py")
