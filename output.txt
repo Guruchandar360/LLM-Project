@@ -1,7 +1,7 @@
 Week 4 Output
 
 [Tool 1 Results]
-[search_small | latency=60ms]
+[search_small | latency=199ms]
 
 [1] doc_id=24995939
 SA2, which is external to the cohesin ring. This suggests that in recruiting cohesin to CTCF, SA2 could bind first and the ring could assemble subsequently.
@@ -20,7 +20,7 @@ vaccine approach should be applicable to other flaviviruses and nonflaviviruses 
 
 
 [Tool 2 Results]
-[search_large | latency=128ms]
+[search_large | latency=602ms]
 
 [1] doc_id=44366096
 Double-stranded RNA (dsRNA) produced during viral replication is believed to be the critical trigger for activation of antiviral immunity mediated by the RNA helicase enzymes retinoic acid-inducible gene I (RIG-I) and melanoma differentiation-associated gene 5 (MDA5). We showed that influenza A viru
@@ -39,22 +39,22 @@ Viruses that replicate in the cytoplasm cannot access the host nuclear capping m
 
 
 [Tool 3 Results]
-[search_reranked | latency=297ms]
+[search_reranked | latency=875ms]
 
-[1] doc_id=44827480
-or ticagrelor selection was mostly appropriate. Certain factors may predict initial and at discharge guideline implementation. Clinical Trial Registration-clinicaltrials.gov Identifier: NCT01774955 http://clinicaltrials.gov/.
+[1] doc_id=6767133
+Trial (SPORT). Patients in the observational cohort met eligibility requirements identical to those of the randomized cohort, but declined randomization, receiving instead the treatment of their choice. METHODS Baseline preference and expectation data were acquired at the time of enrollment of the p
 
-[2] doc_id=3471191
-in 14%. TRIAL REGISTRATION clinicaltrials.gov Identifier: NCT01295827.
+[2] doc_id=6477536
+for interventional trials registered between January 2008 and December 2009 using the keyword "surgery". Recruitment status was extracted from the ClinicalTrials.gov database. A systematic search for studies published in peer reviewed journals was performed; if they were not found, results posted on
 
-[3] doc_id=22442133
-in childhood. TRIAL REGISTRATION Australian New Zealand Clinical Trials Registry ACTRN12610000735055 (DOMInO trial: ACTRN12605000569606).
+[3] doc_id=7098463
+need to be confirmed in a larger, more diverse population and have long-term efficacy assessed. TRIAL REGISTRATION actr.org Identifier: ACTRN012605000159651.
 
-[4] doc_id=10207180
-pathway. TRIAL REGISTRATION ClinicalTrials.gov NCT00838084. Registered: First received: January 23, 2009, Last updated: July 14, 2009, Last verified: July 2009.
+[4] doc_id=6477536
+registered trials found using the keyword "surgery", 395 met the inclusion criteria. Of these, 21% (81/395) were discontinued early, most commonly owing to poor recruitment (44%, 36/81). The remaining 314 (79%) trials proceeded to completion, with a publication rate of 66% (208/314) at a median time
 
-[5] doc_id=2328272
-We received registration forms on only 976 patients (41%) of whom 744 (76%) expressed interest in participating and 708 completed interviews (95% of those expressing interest; 29% of total potential sample). There were multiple barriers to recruitment (difficulty locating patients, lack of instituti
+[5] doc_id=4246523
+(MDR-TB) met in Washington D.C. and Cape Town, South Africa to consider key MDR-TB trial-related issues, including: standardization of definitions; clinical trial capacity building and; regimens optimized to foster compliance, avoid the emergence of resistance and have clinical relevance for special
 
 
 [Tool 4 Results]
