@@ -32,7 +32,7 @@ EMBEDDING_MODELS = [
 
 # --- Best Config (locked after ablation — updated in Week 2 & 3) ---
 BEST_CHUNK_SIZE = 512          # updated after Week 2
-BEST_OVERLAP = 64              # updated after Week 2
+BEST_OVERLAP = 128              # updated after Week 3
 BEST_EMBEDDING_MODEL = "all-MiniLM-L6-v2"  # updated after Week 3
 USE_RERANKER = False           # updated after Week 4
 
