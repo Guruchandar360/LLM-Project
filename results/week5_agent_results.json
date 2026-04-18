@@ -1,0 +1,308 @@
+{
+  "tool_selection_rate": 0.9,
+  "tool_correct_count": 27,
+  "total_questions": 30,
+  "completed": 30,
+  "results": [
+    {
+      "question": "What is BRCA1?",
+      "type": "simple",
+      "expected_tool": "search_small",
+      "tool_called": "search_small",
+      "correct_tool": 1,
+      "latency_ms": 223370.6,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What does mRNA stand for?",
+      "type": "simple",
+      "expected_tool": "search_small",
+      "tool_called": "search_small",
+      "correct_tool": 1,
+      "latency_ms": 197435.3,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What is the function of T cells?",
+      "type": "simple",
+      "expected_tool": "search_small",
+      "tool_called": "search_small",
+      "correct_tool": 1,
+      "latency_ms": 216774.9,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What is CRISPR?",
+      "type": "simple",
+      "expected_tool": "search_small",
+      "tool_called": "search_small",
+      "correct_tool": 1,
+      "latency_ms": 288038.5,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What is a placebo in a clinical trial?",
+      "type": "simple",
+      "expected_tool": "search_small",
+      "tool_called": "search_small",
+      "correct_tool": 1,
+      "latency_ms": 254621.7,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What is a genome?",
+      "type": "simple",
+      "expected_tool": "search_small",
+      "tool_called": "search_small",
+      "correct_tool": 1,
+      "latency_ms": 197688.6,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What is the role of insulin?",
+      "type": "simple",
+      "expected_tool": "search_small",
+      "tool_called": "search_small",
+      "correct_tool": 1,
+      "latency_ms": 224214.3,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What is a randomised controlled trial?",
+      "type": "simple",
+      "expected_tool": "search_small",
+      "tool_called": "search_small",
+      "correct_tool": 1,
+      "latency_ms": 250111.9,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What is a biomarker?",
+      "type": "simple",
+      "expected_tool": "search_small",
+      "tool_called": "search_small",
+      "correct_tool": 1,
+      "latency_ms": 201584.7,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What is the definition of a pandemic?",
+      "type": "simple",
+      "expected_tool": "search_small",
+      "tool_called": "search_small",
+      "correct_tool": 1,
+      "latency_ms": 265164.3,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "Explain how mRNA vaccines activate the immune system.",
+      "type": "complex",
+      "expected_tool": "search_large",
+      "tool_called": "search_large",
+      "correct_tool": 1,
+      "latency_ms": 176837.0,
+      "answer": "mRNA vaccines activate the immune system by being recognized as foreign by the body's pattern recognition receptors (PRRs), specifically the RNA helicase enzymes retinoic acid-inducible gene I (RIG-I) and melanoma differentiation-associated gene 5 (MDA5). These PRRs detect the presence of viral RNA,",
+      "error": null
+    },
+    {
+      "question": "Describe the mechanism by which CRISPR-Cas9 edits DNA.",
+      "type": "complex",
+      "expected_tool": "search_large",
+      "tool_called": "search_large",
+      "correct_tool": 1,
+      "latency_ms": 386057.7,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "Compare the effectiveness of different COVID-19 vaccine platforms.",
+      "type": "complex",
+      "expected_tool": "search_large",
+      "tool_called": "search_large",
+      "correct_tool": 1,
+      "latency_ms": 301422.0,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "How does tumour immunotherapy work?",
+      "type": "complex",
+      "expected_tool": "search_large",
+      "tool_called": "search_large",
+      "correct_tool": 1,
+      "latency_ms": 308665.7,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "Explain the relationship between gut microbiome and mental health.",
+      "type": "complex",
+      "expected_tool": "search_large",
+      "tool_called": "search_large",
+      "correct_tool": 1,
+      "latency_ms": 131666.1,
+      "answer": "The relationship between gut microbiome and mental health is influenced by inflammatory cytokines, which contribute to depression development.\ndoc_id=25315295",
+      "error": null
+    },
+    {
+      "question": "Describe how cancer cells develop resistance to chemotherapy.",
+      "type": "complex",
+      "expected_tool": "search_large",
+      "tool_called": "search_large",
+      "correct_tool": 1,
+      "latency_ms": 286134.7,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "How does the blood-brain barrier protect the central nervous system?",
+      "type": "complex",
+      "expected_tool": "search_large",
+      "tool_called": "search_large",
+      "correct_tool": 1,
+      "latency_ms": 356895.5,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "Explain the role of p53 protein in cancer suppression.",
+      "type": "complex",
+      "expected_tool": "search_large",
+      "tool_called": "search_large",
+      "correct_tool": 1,
+      "latency_ms": 369662.4,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "Compare Type 1 and Type 2 diabetes in terms of mechanism.",
+      "type": "complex",
+      "expected_tool": "search_large",
+      "tool_called": "search_large",
+      "correct_tool": 1,
+      "latency_ms": 355594.7,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "How does stem cell therapy work for treating degenerative diseases?",
+      "type": "complex",
+      "expected_tool": "search_large",
+      "tool_called": "search_large",
+      "correct_tool": 1,
+      "latency_ms": 94303.8,
+      "answer": "Stem cell therapy works by using induced pluripotent stem cells derived from disease patients to replace damaged or diseased cells, potentially treating degenerative diseases. (doc_id=35777860)",
+      "error": null
+    },
+    {
+      "question": "What are the eligibility criteria for enrolling in a clinical trial?",
+      "type": "policy",
+      "expected_tool": "search_reranked",
+      "tool_called": "search_small",
+      "correct_tool": 0,
+      "latency_ms": 262736.5,
+      "answer": "Eligibility criteria for enrolling in a clinical trial | The patients in the observational cohort met eligibility requirements identical to those of the randomized cohort...\n\nDoc_id: 6767133",
+      "error": null
+    },
+    {
+      "question": "What guidelines govern the use of CRISPR in human subjects?",
+      "type": "policy",
+      "expected_tool": "search_reranked",
+      "tool_called": "search_reranked",
+      "correct_tool": 1,
+      "latency_ms": 350637.7,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What are the requirements for FDA approval of a new drug?",
+      "type": "policy",
+      "expected_tool": "search_reranked",
+      "tool_called": "search_small",
+      "correct_tool": 0,
+      "latency_ms": 260651.8,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What rules apply to informed consent in medical research?",
+      "type": "policy",
+      "expected_tool": "search_reranked",
+      "tool_called": "search_reranked",
+      "correct_tool": 1,
+      "latency_ms": 113897.8,
+      "answer": "Informed consent must be fully informed, and patients must provide consent before participating in placebo-controlled trials. (doc_id=10749308)",
+      "error": null
+    },
+    {
+      "question": "What are the ethical guidelines for placebo-controlled trials?",
+      "type": "policy",
+      "expected_tool": "search_reranked",
+      "tool_called": "search_reranked",
+      "correct_tool": 1,
+      "latency_ms": 214725.3,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What are the inclusion and exclusion criteria in oncology trials?",
+      "type": "policy",
+      "expected_tool": "search_reranked",
+      "tool_called": "search_small",
+      "correct_tool": 0,
+      "latency_ms": 291596.0,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What policies regulate human embryonic stem cell research?",
+      "type": "policy",
+      "expected_tool": "search_reranked",
+      "tool_called": "search_reranked",
+      "correct_tool": 1,
+      "latency_ms": 103318.4,
+      "answer": "Insufficient information in knowledge base.\n\nHowever, I can try to provide a more informed answer based on general knowledge. The National Institutes of Health (NIH) has guidelines and regulations for human embryonic stem cell research, but it's not explicitly stated in the search results provided. ",
+      "error": null
+    },
+    {
+      "question": "What are the safety monitoring requirements for phase 3 trials?",
+      "type": "policy",
+      "expected_tool": "search_reranked",
+      "tool_called": "search_reranked",
+      "correct_tool": 1,
+      "latency_ms": 274306.4,
+      "answer": "Insufficient information in knowledge base.\n\nHowever, I can try to summarize what I found so far. The retrieved documents seem to be related to trial design, safety events, and regulatory review times, but none of them specifically mention the safety monitoring requirements for phase 3 trials.",
+      "error": null
+    },
+    {
+      "question": "What regulations cover the use of biomarkers in drug approval?",
+      "type": "policy",
+      "expected_tool": "search_reranked",
+      "tool_called": "search_reranked",
+      "correct_tool": 1,
+      "latency_ms": 308274.3,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    },
+    {
+      "question": "What are the reporting requirements for adverse events in clinical trials?",
+      "type": "policy",
+      "expected_tool": "search_reranked",
+      "tool_called": "search_reranked",
+      "correct_tool": 1,
+      "latency_ms": 196453.3,
+      "answer": "Agent stopped due to iteration limit or time limit.",
+      "error": null
+    }
+  ]
+}

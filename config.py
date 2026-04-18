@@ -48,7 +48,7 @@ NUM_EVAL_QUERIES = 300         # BEIR SciFact test queries
 
 # --- Agent ---
 GROQ_MODEL = "llama-3.3-70b-versatile"
-AGENT_MAX_ITERATIONS = 4
+AGENT_MAX_ITERATIONS = 6
 
 # --- Targets (from blueprint) ---
 TARGET_RECALL_AT_5 = 0.80
