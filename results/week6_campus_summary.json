@@ -1,0 +1,10 @@
+{
+  "recall_at_5": 0.9833,
+  "mrr": 0.8809,
+  "avg_latency_ms": 8.8,
+  "num_questions": 180,
+  "num_answerable": 180,
+  "abstention_rate": 0.05,
+  "num_unanswerable": 20,
+  "num_abstained": 1
+}
