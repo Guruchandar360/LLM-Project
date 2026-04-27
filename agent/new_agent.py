@@ -2,12 +2,12 @@
 # agent/agent.py — Week 5: Full LangChain ReAct Agent
 # INT450 — Retrieval Optimisation Study
 #
-# LLM Backend: Google Gemini 1.5 Flash (free — 1M tokens/day)
+# LLM Backend: Local Ollama (llama3.1) to bypass API limits
 # Features:
 #   - Explicit keyword-based tool routing in system prompt
-#   - Rate limit retry with auto-wait
+#   - 1-Shot parsing example to prevent infinite loops
+#   - Nuclear error handling + early stopping method
 #   - Saves after every question (resume safe)
-#   - 30-question evaluation + SQLite logging
 # ============================================================
 
 import os
@@ -20,8 +20,8 @@ from dotenv import load_dotenv
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 load_dotenv()
 
-#from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_groq import ChatGroq
+# Swapped to local Ollama
+from langchain_community.chat_models import ChatOllama
 from langchain.agents import AgentExecutor, create_react_agent
 from langchain_core.prompts import PromptTemplate
 
@@ -33,7 +33,7 @@ from config import AGENT_MAX_ITERATIONS, SQLITE_DB_PATH, RESULTS_DIR
 
 # ── System Prompt ─────────────────────────────────────────────────────────────
 
-SYSTEM_PROMPT = """You are a scientific research assistant. Answer questions by retrieving information using exactly ONE search tool.
+SYSTEM_PROMPT = """You are a scientific research assistant and SASTRA University guide. Answer questions by retrieving information using exactly ONE search tool.
 
 STRICT TOOL SELECTION RULES:
 
@@ -46,7 +46,7 @@ Use search_large for COMPLEX questions needing explanation:
   Example: "Explain how mRNA vaccines work" -> use search_large
 
 Use search_reranked for POLICY / RULE / REGULATION questions:
-  Trigger words: "rule", "rules", "policy", "policies", "guideline", "guidelines", "requirement", "requirements", "eligibility", "criteria", "regulation", "approval", "consent", "monitoring", "reporting", "inclusion", "exclusion", "ethical"
+  Trigger words: "rule", "rules", "policy", "policies", "guideline", "guidelines", "requirement", "requirements", "eligibility", "criteria", "regulation", "approval", "consent", "monitoring", "reporting", "inclusion", "exclusion", "ethical", "attendance", "cgpa", "percentage"
   Example: "What are the eligibility criteria for clinical trials?" -> use search_reranked
 
 MANDATORY WORKFLOW:
@@ -72,6 +72,21 @@ Action Input: [the question]
 Observation: [tool result]
 Thought: I now know the final answer based on the observation.
 Final Answer: [answer with doc_id cited]
+
+CRITICAL OUTPUT FORMATTING:
+You must strictly follow this format when you find the answer or if the documents are messy. Do NOT loop.
+
+Thought: I have found the answer in the text.
+Final Answer: [Write your answer here]
+
+EXAMPLE OF CORRECT BEHAVIOR:
+Question: what is the minimum attendance per subject?
+Thought: I need to check the examination rules.
+Action: search_reranked
+Action Input: minimum attendance per subject
+Observation: ATTENDANCE REQUIREMENTS a. A minimum of 75% attendance in each course is required...
+Thought: The text clearly states 75% attendance is required. I have the answer.
+Final Answer: The minimum attendance required per subject is 75%.
 
 Begin!
 
@@ -161,32 +176,36 @@ TEST_QUESTIONS = [
 # ── Agent Builder ─────────────────────────────────────────────────────────────
 
 def build_agent() -> AgentExecutor:
-    # Use Groq's 70B model for high reasoning accuracy
-    llm = ChatGroq(
-        model="llama-3.3-70b-versatile",
-        temperature=0,
-        api_key=os.getenv("GROQ_API_KEY")
+    # Use Local Ollama for infinite rate limits
+    llm = ChatOllama(
+        model="llama3.1",
+        temperature=0
     )
 
-    # Removed verify_answer
     tools = [search_small, search_large, search_reranked]
     tool_names = ", ".join([t.name for t in tools])
     tools_desc = "\n".join([f"{t.name}: {t.description}" for t in tools])
 
+    # Force strict 3 iteration limit for early stopping
+    strict_max_iterations = 3
+
     prompt = PromptTemplate.from_template(SYSTEM_PROMPT)
     prompt = prompt.partial(
-        max_iterations=str(AGENT_MAX_ITERATIONS),
+        max_iterations=str(strict_max_iterations),
         tools=tools_desc,
         tool_names=tool_names
     )
 
     agent = create_react_agent(llm=llm, tools=tools, prompt=prompt)
+    
+    # Nuclear formatting handler applied here
     executor = AgentExecutor(
         agent=agent,
         tools=tools,
-        max_iterations=AGENT_MAX_ITERATIONS,
+        max_iterations=strict_max_iterations,
         verbose=True,
-        handle_parsing_errors=True,
+        early_stopping_method="generate",
+        handle_parsing_errors="Check your output format! You failed to use the required prefix. You MUST immediately respond with 'Final Answer: ' followed by the information you found.",
         return_intermediate_steps=True
     )
     return executor
@@ -206,31 +225,15 @@ def extract_verify_result(intermediate_steps: list) -> str:
     return "N/A"
 
 
-def invoke_with_retry(executor: AgentExecutor, question: str, max_retries: int = 4) -> dict:
+def invoke_with_retry(executor: AgentExecutor, question: str, max_retries: int = 2) -> dict:
     for attempt in range(max_retries):
         try:
             return executor.invoke({"input": question})
         except Exception as e:
-            err = str(e)
-            is_rate_limit = any(k in err.lower() for k in ["429", "quota", "rate limit", "resource exhausted"])
-            if is_rate_limit:
-                wait_sec = 65
-                for phrase in ["Retry after", "retry after", "Please try again in"]:
-                    if phrase in err:
-                        try:
-                            after = err.split(phrase)[1].strip()[:15]
-                            if "m" in after:
-                                parts = after.replace("m", ":").replace("s", "").split(":")
-                                wait_sec = int(parts[0]) * 60 + int(float(parts[1])) + 10
-                            elif "s" in after:
-                                wait_sec = int(float(after.replace("s", ""))) + 10
-                        except Exception:
-                            pass
-                        break
-                print(f"\n  ⏳ Rate limit (attempt {attempt+1}/{max_retries}). Waiting {wait_sec}s...")
-                time.sleep(wait_sec)
-            else:
+            print(f"\n  [!] Executor error: {e}")
+            if attempt == max_retries - 1:
                 raise
+            time.sleep(2)
     raise RuntimeError(f"Max retries exceeded for: {question[:80]}")
 
 
@@ -331,13 +334,9 @@ def run_evaluation(executor: AgentExecutor):
 
         save_results(results)
 
-        # Groq Free Tier API Pacing (Avoids 429 Rate Limit errors)
-        print("  ⏳ Pacing API... waiting 5 seconds.")
-        time.sleep(5)
-
     # Summary
     correct_total   = sum(1 for r in results if r.get("correct_tool"))
-    tool_rate       = correct_total / total
+    tool_rate       = correct_total / total if total > 0 else 0
     simple_correct  = sum(1 for r in results if r["type"] == "simple"  and r.get("correct_tool"))
     complex_correct = sum(1 for r in results if r["type"] == "complex" and r.get("correct_tool"))
     policy_correct  = sum(1 for r in results if r["type"] == "policy"  and r.get("correct_tool"))
@@ -368,9 +367,9 @@ def run_evaluation(executor: AgentExecutor):
 
 if __name__ == "__main__":
     print("=" * 65)
-    print("Week 5 — ReAct Agent  |  Gemini 1.5 Flash")
-    print(f"  Max iterations : {AGENT_MAX_ITERATIONS}")
-    print(f"  Tools          : search_small, search_large, search_reranked, verify_answer")
+    print("Week 5 — ReAct Agent  |  Local Llama 3.1")
+    print(f"  Max iterations : 3")
+    print(f"  Tools          : search_small, search_large, search_reranked")
     print("=" * 65)
 
     init_agent_db()

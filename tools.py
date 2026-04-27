@@ -28,7 +28,7 @@ def _get_corpus() -> dict:
     global _corpus
     if _corpus is None:
         _corpus = {}
-        with open("data/scifact/corpus.jsonl") as f:
+        with open("data/scifact/corpus.jsonl", encoding="utf-8") as f:
             for line in f:
                 doc = json.loads(line)
                 _corpus[doc["_id"]] = doc["text"]
@@ -96,6 +96,19 @@ def _format_results(results: list[dict], label: str, latency_ms: float) -> str:
         lines.append(f"[{i}] doc_id={r['doc_id']}\n{r['text'][:300]}\n")
     return "\n".join(lines)
 
+# Global corpus mode — "beir" or "campus"
+_CORPUS_MODE = "beir"
+
+def set_corpus_mode(mode: str):
+    """Switch between 'beir' and 'campus' corpus."""
+    global _CORPUS_MODE
+    assert mode in ("beir", "campus"), "mode must be 'beir' or 'campus'"
+    _CORPUS_MODE = mode
+    # Clear cached states so they reload with new corpus
+    _small_state.clear()
+    _large_state.clear()
+    _best_state.clear()
+    print(f"[tools] Corpus mode set to: {mode}")
 
 # ── Lazy singletons ───────────────────────────────────────────────────────────
 
@@ -107,46 +120,62 @@ _reranker: CrossEncoder | None = None
 
 def _init_small():
     if not _small_state:
-        print("[tools] Loading search_small (256/64/MiniLM)...")
-        chunks, doc_ids = _make_chunks(256, 64)
-        # FIX 1: folder name matches ablation_runner output exactly
-        index, embedder = _load_index(
-            "chunk256_ov64_MiniLM-L6",   # ← folder inside indexes/
-            chunks,
-            "all-MiniLM-L6-v2"
-        )
+        if _CORPUS_MODE == "campus":
+            print("[tools] Loading search_small → CAMPUS index...")
+            import json
+            index = faiss.read_index(os.path.join("indexes","campus_MiniLM-L6","index.faiss"))
+            with open(os.path.join("indexes","campus_MiniLM-L6","chunks_meta.json"), encoding="utf-8") as f:
+                chunks_meta = json.load(f)
+            embedder = SentenceTransformer("all-MiniLM-L6-v2")
+            chunks   = [c["text"] for c in chunks_meta]
+            doc_ids  = [c.get("source_file","") for c in chunks_meta]
+        else:
+            print("[tools] Loading search_small → BEIR index (256/MiniLM)...")
+            chunks, doc_ids = _make_chunks(256, 64)
+            index, embedder = _load_index("chunk256_ov64_MiniLM-L6", chunks, "all-MiniLM-L6-v2")
+
         _small_state.update(chunks=chunks, doc_ids=doc_ids, embedder=embedder, index=index)
 
 
 def _init_large():
     if not _large_state:
-        print("[tools] Loading search_large (1024/128/MPNet)...")
-        chunks, doc_ids = _make_chunks(1024, 128)
-        # This index doesn't exist from Week 2 (Week 2 used MiniLM only)
-        # It will be built fresh on first run — takes ~10 mins
-        index, embedder = _load_index(
-            "chunk1024_ov128_mpnet-base-v2",  # ← new folder, built on first run
-            chunks,
-            "all-mpnet-base-v2"
-        )
+        if _CORPUS_MODE == "campus":
+            print("[tools] Loading search_large → CAMPUS index...")
+            import json
+            index = faiss.read_index(os.path.join("indexes","campus_MiniLM-L6","index.faiss"))
+            with open(os.path.join("indexes","campus_MiniLM-L6","chunks_meta.json"), encoding="utf-8") as f:
+                chunks_meta = json.load(f)
+            embedder = SentenceTransformer("all-MiniLM-L6-v2")
+            chunks   = [c["text"] for c in chunks_meta]
+            doc_ids  = [c.get("source_file","") for c in chunks_meta]
+        else:
+            print("[tools] Loading search_large → BEIR index (1024/MPNet)...")
+            chunks, doc_ids = _make_chunks(1024, 128)
+            index, embedder = _load_index("chunk1024_ov128_mpnet-base-v2", chunks, "all-mpnet-base-v2")
+
         _large_state.update(chunks=chunks, doc_ids=doc_ids, embedder=embedder, index=index)
 
 
 def _init_best():
     global _reranker
     if not _best_state:
-        print(f"[tools] Loading search_reranked ({BEST_CHUNK_SIZE}/{BEST_OVERLAP}/MiniLM)...")
-        chunks, doc_ids = _make_chunks(BEST_CHUNK_SIZE, BEST_OVERLAP)
-        # FIX 1: matches Week 2 winner folder name
-        index, embedder = _load_index(
-            "chunk512_ov128_MiniLM-L6",   # ← Week 2 winner, already exists
-            chunks,
-            BEST_EMBEDDING_MODEL
-        )
+        if _CORPUS_MODE == "campus":
+            print("[tools] Loading search_reranked → CAMPUS index...")
+            import json
+            index = faiss.read_index(os.path.join("indexes","campus_MiniLM-L6","index.faiss"))
+            with open(os.path.join("indexes","campus_MiniLM-L6","chunks_meta.json"),encoding="utf-8") as f:
+                chunks_meta = json.load(f)
+            embedder = SentenceTransformer("all-MiniLM-L6-v2")
+            chunks   = [c["text"] for c in chunks_meta]
+            doc_ids  = [c.get("source_file","") for c in chunks_meta]
+        else:
+            print("[tools] Loading search_reranked → BEIR index (512/MiniLM)...")
+            chunks, doc_ids = _make_chunks(BEST_CHUNK_SIZE, BEST_OVERLAP)
+            index, embedder = _load_index("chunk512_ov128_MiniLM-L6", chunks, BEST_EMBEDDING_MODEL)
+
         _best_state.update(chunks=chunks, doc_ids=doc_ids, embedder=embedder, index=index)
-    if _reranker is None:
-        print(f"[tools] Loading reranker: {RERANKER_MODEL}")
-        _reranker = CrossEncoder(RERANKER_MODEL)
+        if _reranker is None:
+            _reranker = CrossEncoder(RERANKER_MODEL)
 
 
 # ── 4 Agent Tools ─────────────────────────────────────────────────────────────
